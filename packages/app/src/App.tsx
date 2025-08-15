@@ -35,6 +35,9 @@ import { AppRouter, FlatRoutes } from '@backstage/core-app-api';
 import { CatalogGraphPage } from '@backstage/plugin-catalog-graph';
 import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
+import { UnifiedThemeProvider} from '@backstage/theme';
+import { myTheme } from './themes/myTheme';
+import { rhTheme } from './themes/rhTheme';
 
 const app = createApp({
   apis,
@@ -58,6 +61,14 @@ const app = createApp({
   components: {
     SignInPage: props => <SignInPage {...props} auto providers={['guest']} />,
   },
+  themes: [{
+    id: 'rhTheme',
+    title: 'RH Theme',
+    variant: 'dark',
+    Provider: ({ children }) => (
+      <UnifiedThemeProvider theme={rhTheme} children={children} />
+    ),
+  }],
 });
 
 const routes = (
